@@ -1,47 +1,47 @@
-# Security Basics: CIA Triad, Attacks and Malware
+# Day 7 - Security Basics: CIA Triad, Attacks and Malware
 
-## CIA Triad
+## 1. CIA Triad
 
-- **Confidentiality:** Only authorized people should be able to access and view sensitive information.
-- **Integrity:** Data should remain accurate and should not be modified by unauthorized users.
-- **Availability:** Systems, applications, and data should be accessible whenever authorized users need them.
+- **Confidentiality:** Only the correct people should be able to see important information.
+- **Integrity:** Information should not be changed by anyone without permission.
+- **Availability:** Systems and information should be available whenever users need them.
 
-## Common Attacks
+## 2. Common Attacks
 
 | Attack | How it works (my words) | Which CIA goal it hits |
 |---|---|---|
-| Phishing | An attacker sends fake emails or messages to trick users into sharing passwords or clicking malicious links. | Confidentiality |
-| Brute force | An attacker repeatedly tries different password combinations to gain unauthorized access to an account. | Confidentiality |
-| Ransomware | Malicious software encrypts files and demands money from the victim to restore access. | Availability, Confidentiality |
-| DDoS | An attacker uses multiple systems to flood a website or server with traffic, making it unavailable to legitimate users. | Availability |
-| SQL injection | An attacker inserts malicious SQL commands into application input fields to access or modify database information. | Confidentiality, Integrity |
+| Phishing | Attackers send fake emails or links to trick people into sharing their passwords or personal information. | Confidentiality |
+| Brute force | Attackers try many different passwords until they find the correct one. | Confidentiality |
+| Ransomware | It locks or encrypts files and asks the victim to pay money to get them back. | Availability, Confidentiality |
+| DDoS | Attackers send too much traffic to a website or server, making it difficult for normal users to access it. | Availability |
+| SQL Injection | Attackers enter harmful SQL commands into a website input field to access or change database information. | Confidentiality, Integrity |
 
-## Malware Types
+## 3. Malware Types
 
 | Type | Difference from the others (my words) |
 |---|---|
-| Virus | A virus attaches itself to a legitimate file or program and spreads when the infected file is executed. |
-| Worm | A worm can spread automatically across computers and networks without requiring a user to open an infected file. |
-| Trojan | A Trojan pretends to be legitimate software but performs malicious activities after installation. |
-| Ransomware | Ransomware locks or encrypts important files and demands payment to restore access. |
+| Virus | A virus attaches itself to a file and spreads when someone runs that infected file. |
+| Worm | A worm can spread from one computer to another automatically through a network. |
+| Trojan | A Trojan looks like normal or useful software, but it performs harmful activities in the background. |
+| Ransomware | It encrypts files and asks the victim for money to recover them. |
 
-## Real-world example
+## 4. Real-world Example
 
 **WannaCry Ransomware Attack (2017)**
 
-WannaCry was a ransomware attack that affected computers around the world.  
-It encrypted files and demanded payment to unlock them.  
-Organizations faced disruptions because they could not access important files and systems.  
-It mainly affected Availability and also threatened Confidentiality in the broader ransomware threat landscape.
+WannaCry was a famous ransomware attack that affected computers in many countries.
+It encrypted users' files and demanded money to unlock them.
+Many organizations faced problems because they could not access their important files and systems.
+This attack mainly affected Availability and also involved a risk to Confidentiality.
 
-## What a SOC analyst does about it
+## 5. What a SOC Analyst does about it
 
-- Monitors security alerts, login activities, network traffic, and system logs to identify suspicious behaviour.
-- Investigates potential attacks, detects malware, analyzes indicators of compromise (IOCs), and helps the security team respond to incidents.
+- A SOC analyst monitors system logs, network traffic and login activities to find suspicious behaviour.
+- When an alert appears, the analyst investigates it, checks for possible threats and helps the security team respond to the attack.
 
-## Key Takeaways
+## 6. What I Learned Today
 
-- CIA Triad represents Confidentiality, Integrity, and Availability.
-- Common attacks target one or more security goals.
-- Malware types behave differently and require different detection methods.
-- SOC analysts monitor, investigate, detect, and respond to security threats.
+- I learned about the three main goals of cybersecurity: Confidentiality, Integrity and Availability.
+- I understood some common cyberattacks and how they affect systems.
+- I learned the differences between Virus, Worm, Trojan and Ransomware.
+- I understood how a SOC analyst identifies and investigates security threats.
