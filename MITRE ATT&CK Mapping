@@ -1,1 +1,71 @@
+MITRE ATT&CK Mapping
+
+## What I Learned
+
+Today I learned about the MITRE ATT&CK framework. It is a knowledge base that helps security analysts understand how attackers perform different activities during a cyberattack.
+
+SOC analysts use this framework to identify attacker behaviour, investigate suspicious activities and improve security monitoring.
+
+### Difference Between Tactic and Technique
+
+- **Tactic:** It explains the attacker's goal or what they want to achieve.
+- **Technique:** It explains how the attacker tries to achieve that goal.
+- **Sub-technique:** It gives more details about a particular technique.
+
+**Example:**
+
+Tactic: Persistence
+
+Technique: Boot or Logon Autostart Execution (T1547)
+
+Sub-technique: Registry Run Keys (T1547.001)
+
+## MITRE ATT&CK – 10 Technique Mappings
+
+| # | Technique | ATT&CK ID | Tactic | Log Evidence |
+|---|---|---|---|---|
+| 1 | Brute Force | T1110 | Credential Access | Multiple failed login events (4625) from the same source. |
+| 2 | Valid Accounts | T1078 | Initial Access / Persistence | Successful login (4624) from an unusual location or time. |
+| 3 | PowerShell | T1059.001 | Execution | PowerShell activity in Event ID 4688 or 4104. |
+| 4 | Scheduled Task | T1053.005 | Execution / Persistence | Event ID 4698 when a new scheduled task is created. |
+| 5 | Registry Run Keys | T1547.001 | Persistence | Sysmon Event ID 13 showing changes to registry Run keys. |
+| 6 | Windows Service | T1543.003 | Persistence | Event ID 7045 when a new service is installed. |
+| 7 | Create Local Account | T1136.001 | Persistence | Event ID 4720 when a new user account is created. |
+| 8 | Clear Event Logs | T1070.001 | Defense Evasion | Event ID 1102 when the Security audit log is cleared. |
+| 9 | OS Credential Dumping: LSASS | T1003.001 | Credential Access | Sysmon Event ID 10 showing suspicious access to LSASS. |
+| 10 | Remote Desktop Protocol | T1021.001 | Lateral Movement | Event ID 4624 with Logon Type 10. |
+
+## My Understanding of Three Techniques
+
+### 1. Brute Force (T1110)
+
+In a brute-force attack, an attacker tries multiple passwords to access an account. If I see many failed login attempts from the same source, I would investigate whether someone is trying to guess a user's password.
+
+I would also check whether a successful login happened after those failed attempts.
+
+### 2. PowerShell (T1059.001)
+
+PowerShell is a Windows tool used to run commands and scripts. Attackers can misuse it to execute malicious commands.
+
+As a SOC analyst, I would check PowerShell logs and process creation events to understand what commands were executed and whether the activity was suspicious.
+
+### 3. Clear Event Logs (T1070.001)
+
+Attackers may try to delete Windows event logs to hide their activities.
+
+If I find Event ID 1102, I would investigate who cleared the Security log and check other events around that activity.
+
+## Why MITRE ATT&CK Is Important for a SOC Analyst
+
+After learning these techniques, I understood that detecting an alert is not enough. We also need to understand what the attacker is trying to do.
+
+MITRE ATT&CK helps me connect security events with attacker behaviour. It also helps me decide which logs to investigate next.
+
+## What I Practised Today
+
+- Learned the difference between tactics and techniques.
+- Explored the MITRE ATT&CK Enterprise Matrix.
+- Studied 10 common attack techniques.
+- Connected Windows Event IDs with suspicious activities.
+- Understood how SOC analysts use ATT&CK during investigations.
 
